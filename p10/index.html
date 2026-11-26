@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FEF6F0">
+<title>Physik 10 · Frau Wadel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Aufbau wie die Vorlage – Farben: Frau Wadels Palette
+     Rot #C8344F · Grün-Türkis #23946D · Orange #E8822A · Lila #9B7FD6 · Blau #6C9EBC · Pfirsich #FDE9DC · Text #1A1A1A */
+  :root {
+    color-scheme: light dark;
+    --bg: #FEF6F0; --karte: #fff; --text: #1A1A1A; --text2: #6E625A; --linie: #F3E2D6; --leise: #A0928A;
+    --rot: #C8344F; --gruen: #23946D; --orange: #E8822A; --lila: #9B7FD6; --blau: #6C9EBC; --pfirsich: #FDE9DC;
+    --blau-hell: #E8F1F6; --blau-text: #3F6F8C; --gruen-hell: #E2F3EC; --gruen-text: #1C7454;
+    --akzent: #E8822A; --schatten: 0 10px 24px -14px rgba(90, 50, 20, .35); --r: 24px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17191F; --karte: #21242C; --text: #F3F2F0; --text2: #B3ACA6; --linie: #33363F; --leise: #888179;
+      --blau-hell: #1F3340; --blau-text: #A9CCE0; --gruen-hell: #173329; --gruen-text: #86D3B2; --akzent: #F3A562;
+      --schatten: 0 10px 24px -14px rgba(0,0,0,.7); }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 17px; line-height: 1.45; min-height: 100dvh; padding-bottom: max(36px, env(safe-area-inset-bottom)); }
+  a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  a:focus-visible { outline: 3px solid var(--akzent); outline-offset: 3px; }
+  .seite { max-width: 600px; margin: 0 auto; padding: 18px 16px 0; }
+
+  .kopf { padding: 26px 2px 20px; }
+  .kopf .ober { font-size: 13px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--akzent); }
+  .kopf h1 { margin: 6px 0 8px; font-size: 36px; line-height: 1.08; letter-spacing: -.025em; font-weight: 800; text-wrap: balance; }
+  .kopf p { margin: 0; color: var(--text2); font-size: 16.5px; max-width: 34em; }
+
+  .kacheln { display: grid; gap: 12px; }
+  .kachel { display: grid; grid-template-columns: 54px minmax(0, 1fr) 20px; gap: 14px; align-items: center; position: relative; overflow: hidden;
+    border-radius: var(--r); padding: 20px 16px 20px 18px; color: #fff; box-shadow: var(--schatten); transition: transform .12s; }
+  .kachel::after { content: ""; position: absolute; right: -30px; top: -34px; width: 124px; height: 124px; border-radius: 50%; background: rgba(255,255,255,.15); pointer-events: none; }
+  .kachel:active { transform: scale(.98); }
+  @media (hover: hover) { .kachel:hover { transform: translateY(-2px); } }
+  .kachel > * { position: relative; z-index: 1; }
+  .kachel .bild { width: 54px; height: 54px; border-radius: 17px; display: grid; place-items: center; background: rgba(255,255,255,.26); }
+  .kachel .bild svg { width: 30px; height: 30px; }
+  .kachel b { display: block; font-size: 19px; line-height: 1.2; font-weight: 800; letter-spacing: -.01em; }
+  .kachel small { display: block; font-size: 14.5px; line-height: 1.35; margin-top: 3px; opacity: .93; }
+  .kachel .stand { display: block; font-size: 13px; margin-top: 8px; opacity: .9; font-weight: 600; }
+  .kachel .balken { display: block; height: 6px; border-radius: 3px; background: rgba(255,255,255,.28); margin-top: 6px; overflow: hidden; }
+  .kachel .balken i { display: block; height: 100%; width: 0; background: #fff; border-radius: 3px; }
+  .kachel .pf { width: 20px; height: 20px; opacity: .8; }
+  .f-orange { background: linear-gradient(135deg, #E8822A, #C8344F); }
+  .f-lila { background: linear-gradient(135deg, #9B7FD6, #6F57B8); }
+  .f-gruen { background: linear-gradient(135deg, #23946D, #1A7A73); }
+  .f-blau { background: linear-gradient(135deg, #6C9EBC, #4A7896); }
+  .neu { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .06em; background: #fff; color: var(--text); border-radius: 6px; padding: 2px 6px; margin-left: 8px; vertical-align: 3px; }
+  @media (prefers-color-scheme: dark) { .neu { color: #1A1A1A; } }
+
+  .leer { margin-top: 12px; border: 1px dashed var(--leise); border-radius: var(--r); padding: 20px 18px; color: var(--text2); font-size: 15.5px; line-height: 1.45; }
+  .leer b { display: block; color: var(--text); font-size: 17px; margin-bottom: 4px; }
+
+  .abschnitt { margin: 30px 2px 10px; display: flex; align-items: center; gap: 8px; }
+  .abschnitt h2 { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--text2); }
+  .abschnitt::before { content: ""; width: 22px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #E8822A, #C8344F, #9B7FD6); }
+  .abschnitt span { font-size: 13px; color: var(--leise); margin-left: auto; }
+
+  .liste { display: grid; gap: 10px; }
+  .stunde { background: var(--karte); border: 1px solid var(--linie); border-radius: 18px; padding: 14px 14px 12px; display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 4px 12px; }
+  .stunde .nr { width: 46px; height: 46px; border-radius: 14px; color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 15.5px; letter-spacing: -.02em; }
+  .k1 .nr { background: linear-gradient(135deg, #6C9EBC, #4A7896); }
+  .k2 .nr { background: linear-gradient(135deg, #9B7FD6, #6F57B8); }
+  .stunde .tt { align-self: center; font-weight: 700; line-height: 1.25; }
+  .stunde .tt small { display: block; font-weight: 500; color: var(--text2); font-size: 13.5px; line-height: 1.3; margin-top: 2px; }
+  .stunde .kn { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .kn a { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; border-radius: 12px; padding: 8px 14px; font-size: 15px; font-weight: 700; line-height: 1.1;
+    background: linear-gradient(135deg, #E8822A, #C8344F); color: #fff; }
+  .kn svg { width: 17px; height: 17px; flex: none; }
+  .kn a:active { transform: translateY(1px); }
+
+  .qr-karte { display: flex; align-items: center; gap: 18px; margin: 26px 0 0; background: var(--karte); border: 1px solid var(--linie); border-radius: var(--r); padding: 16px 18px; box-shadow: var(--schatten); }
+  .qr-code { flex: none; width: 132px; height: 132px; background: #fff; border-radius: 14px; padding: 4px; }
+  .qr-code svg { display: block; width: 100%; height: 100%; }
+  .qr-text { flex: 1; min-width: 0; color: var(--text2); font-size: 15px; line-height: 1.4; }
+  .qr-text b { display: block; color: var(--text); font-size: 17px; margin-bottom: 3px; }
+  .qr-url { display: block; margin-top: 8px; font-weight: 700; color: var(--akzent); font-size: 15px; overflow-wrap: anywhere; }
+  @media (min-width: 700px) { .qr-code { width: 176px; height: 176px; } .qr-text b { font-size: 19px; } }
+  @media (max-width: 430px) { .qr-code { width: 110px; height: 110px; } .qr-karte { gap: 14px; padding: 14px 16px; } .qr-url { font-size: 14px; } }
+
+  .fuss { color: var(--leise); text-align: center; font-size: 13.5px; margin: 28px 12px 0; }
+  .fuss a { text-decoration: underline; text-underline-offset: 2px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes herein { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .kachel, .leer, .stunde, .qr-karte { animation: herein .42s cubic-bezier(.2,.7,.3,1) both; }
+    .kacheln > :nth-child(2) { animation-delay: .06s; } .kacheln > :nth-child(3) { animation-delay: .12s; }
+  }
+  @media (max-width: 360px) {
+    .kopf h1 { font-size: 31px; }
+    .kachel { grid-template-columns: 48px minmax(0, 1fr) 18px; gap: 12px; padding: 17px 14px; }
+    .kachel .bild { width: 48px; height: 48px; }
+  }
+</style>
+</head>
+<body>
+<div class="seite">
+
+<header class="kopf">
+  <div class="ober">Physik 10 · Frau Wadel</div>
+  <h1>Was möchtest du üben?</h1>
+  <p>Alles zum Wiederholen und Üben – am Handy oder am PC.</p>
+</header>
+
+<nav class="kacheln">
+  <a class="kachel f-orange" href="quiz-mix.html">
+    <span class="bild"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 28c6.6 0 12-5.4 12-12S22.6 4 16 4 4 9.4 4 16c0 2.2.6 4.3 1.6 6L4 28l6-1.6c1.8 1 3.8 1.6 6 1.6z"/><path d="M12.6 12.6a3.4 3.4 0 1 1 4.8 3.1c-.9.4-1.4 1.2-1.4 2.1v.6"/><path d="M16 22h.01"/></svg></span>
+    <span><b>Mix: alle Themen<span class="neu">★ SCHWER</span></b><small>Alle Fragen von 1.1 bis 2.5 durcheinander – ohne Merke-Karten</small>
+      <span class="stand" data-key="wadel-p10-quiz-mix-alle-v1">Noch nicht begonnen</span><span class="balken"><i data-key="wadel-p10-quiz-mix-alle-v1"></i></span></span>
+    <svg class="pf" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4l6 6-6 6"/></svg>
+  </a>
+</nav>
+
+<div class="abschnitt"><h2>Themen</h2><span>Kapitel 1 und 2</span></div>
+<div class="liste">
+  <div class="stunde k1"><span class="nr">1.1</span><span class="tt">Die Reihenschaltung<small>Kapitel 1 · Stromkreise</small></span>
+    <div class="kn"><a href="quiz-1-1-reihe.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5v11l9-5.5z"/></svg>Quiz starten</a></div></div>
+  <div class="stunde k1"><span class="nr">1.2</span><span class="tt">Verzweigte Stromkreise – die Parallelschaltung<small>Kapitel 1 · Stromkreise</small></span>
+    <div class="kn"><a href="quiz-1-2-parallel.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5v11l9-5.5z"/></svg>Quiz starten</a></div></div>
+  <div class="stunde k2"><span class="nr">2.1</span><span class="tt">Elektromagnetische Induktion<small>Kapitel 2 · Elektromagnetische Induktion</small></span>
+    <div class="kn"><a href="quiz-2-1-induktion.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5v11l9-5.5z"/></svg>Quiz starten</a></div></div>
+  <div class="stunde k2"><span class="nr">2.2</span><span class="tt">Das Induktionsgesetz<small>Kapitel 2 · Elektromagnetische Induktion</small></span>
+    <div class="kn"><a href="quiz-induktionsgesetz.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5v11l9-5.5z"/></svg>Quiz starten</a></div></div>
+  <div class="stunde k2"><span class="nr">2.3</span><span class="tt">Die Regel von Lenz<small>Kapitel 2 · Elektromagnetische Induktion</small></span>
+    <div class="kn"><a href="quiz-2-3-lenz.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5v11l9-5.5z"/></svg>Quiz starten</a></div></div>
+  <div class="stunde k2"><span class="nr">2.4</span><span class="tt">Wirbelströme<small>Bremsen ohne Berührung</small></span>
+    <div class="kn"><a href="quiz-wirbelstroeme.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5v11l9-5.5z"/></svg>Quiz starten</a></div></div>
+  <div class="stunde k2"><span class="nr">2.5</span><span class="tt">Der Wechselspannungsgenerator<small>Rotor, Stator, Wechselspannung</small></span>
+    <div class="kn"><a href="quiz-2-5-generator.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5v11l9-5.5z"/></svg>Quiz starten</a></div></div>
+</div>
+
+<aside class="qr-karte">
+  <div class="qr-code" id="qr"></div>
+  <div class="qr-text"><b>Diese Seite aufs Handy</b>Einfach mit der Handy-Kamera scannen.<span class="qr-url" id="adresse"></span></div>
+</aside>
+
+<p class="fuss"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+</div>
+
+<script>
+/* Kleiner QR-Code-Generator (Byte-Modus, Fehlerkorrektur M, Version 1–10) */
+var QR = (function () {
+  var TAB = { /* version: [ecProBlock, [anzahl, datenProBlock], ...] */
+    1: [10, [1, 16]], 2: [16, [1, 28]], 3: [26, [1, 44]], 4: [18, [2, 32]], 5: [24, [2, 43]],
+    6: [16, [4, 27]], 7: [18, [4, 31]], 8: [22, [2, 38], [2, 39]], 9: [22, [3, 36], [2, 37]], 10: [26, [4, 43], [1, 44]] };
+  var ALIGN = { 1: [], 2: [6, 18], 3: [6, 22], 4: [6, 26], 5: [6, 30], 6: [6, 34], 7: [6, 22, 38], 8: [6, 24, 42], 9: [6, 26, 46], 10: [6, 28, 50] };
+  function gmul(x, y) { var z = 0; for (var i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z & 255; }
+  function divisor(n) { var r = []; for (var i = 0; i < n - 1; i++) r.push(0); r.push(1); var root = 1;
+    for (i = 0; i < n; i++) { for (var j = 0; j < n; j++) { r[j] = gmul(r[j], root); if (j + 1 < n) r[j] ^= r[j + 1]; } root = gmul(root, 2); } return r; }
+  function rest(data, div) { var r = div.map(function () { return 0; });
+    data.forEach(function (b) { var f = b ^ r.shift(); r.push(0); div.forEach(function (c, i) { r[i] ^= gmul(c, f); }); }); return r; }
+  function utf8(s) { return Array.prototype.slice.call(new TextEncoder().encode(s)); }
+
+  function make(text) {
+    var bytes = utf8(text), ver, info, cap;
+    for (ver = 1; ver <= 10; ver++) { info = TAB[ver]; cap = 0; for (var g = 1; g < info.length; g++) cap += info[g][0] * info[g][1];
+      if (4 + (ver < 10 ? 8 : 16) + bytes.length * 8 <= cap * 8) break; }
+    if (ver > 10) throw new Error('Text zu lang');
+    var bits = [];
+    function put(v, n) { for (var i = n - 1; i >= 0; i--) bits.push((v >>> i) & 1); }
+    put(4, 4); put(bytes.length, ver < 10 ? 8 : 16); bytes.forEach(function (b) { put(b, 8); });
+    put(0, Math.min(4, cap * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+    var data = []; for (var i = 0; i < bits.length; i += 8) { var v = 0; for (var j = 0; j < 8; j++) v = (v << 1) | bits[i + j]; data.push(v); }
+    for (var p = 0; data.length < cap; p++) data.push(p % 2 ? 0x11 : 0xEC);
+    /* Blöcke + Reed-Solomon */
+    var ecn = info[0], div = divisor(ecn), blocks = [], pos = 0;
+    for (g = 1; g < info.length; g++) for (var b = 0; b < info[g][0]; b++) { var d = data.slice(pos, pos + info[g][1]); pos += info[g][1]; blocks.push({ d: d, e: rest(d, div) }); }
+    var cw = [], maxd = Math.max.apply(null, blocks.map(function (x) { return x.d.length; }));
+    for (i = 0; i < maxd; i++) blocks.forEach(function (x) { if (i < x.d.length) cw.push(x.d[i]); });
+    for (i = 0; i < ecn; i++) blocks.forEach(function (x) { cw.push(x.e[i]); });
+
+    var size = ver * 4 + 17, M = [], F = [];
+    for (i = 0; i < size; i++) { M.push(new Array(size).fill(false)); F.push(new Array(size).fill(false)); }
+    function set(x, y, v) { M[y][x] = v; F[y][x] = true; }
+    function finder(cx, cy) { for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) { var x = cx + dx, y = cy + dy;
+      if (x >= 0 && x < size && y >= 0 && y < size) { var dist = Math.max(Math.abs(dx), Math.abs(dy)); set(x, y, dist !== 2 && dist !== 4); } } }
+    for (i = 0; i < size; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+    finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+    var al = ALIGN[ver], n = al.length;
+    for (i = 0; i < n; i++) for (j = 0; j < n; j++) { if ((i === 0 && j === 0) || (i === 0 && j === n - 1) || (i === n - 1 && j === 0)) continue;
+      for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) set(al[i] + dx, al[j] + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); }
+    function format(mask) { var dat = (0 << 3) | mask, r = dat; for (var i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+      var bt = ((dat << 10) | r) ^ 0x5412; function bit(k) { return ((bt >>> k) & 1) !== 0; }
+      for (i = 0; i <= 5; i++) set(8, i, bit(i)); set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
+      for (i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+      for (i = 0; i < 8; i++) set(size - 1 - i, 8, bit(i)); for (i = 8; i < 15; i++) set(8, size - 15 + i, bit(i));
+      set(8, size - 8, true); }
+    format(0);
+    if (ver >= 7) { var r = ver; for (i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25); var vb = (ver << 12) | r;
+      for (i = 0; i < 18; i++) { var bv = ((vb >>> i) & 1) !== 0, a = size - 11 + i % 3, c = Math.floor(i / 3); set(a, c, bv); set(c, a, bv); } }
+    /* Daten platzieren */
+    var k = 0;
+    for (var right = size - 1; right >= 1; right -= 2) { if (right === 6) right = 5;
+      for (var vert = 0; vert < size; vert++) for (j = 0; j < 2; j++) { var x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - vert : vert;
+        if (!F[y][x] && k < cw.length * 8) { M[y][x] = ((cw[k >>> 3] >>> (7 - (k & 7))) & 1) !== 0; k++; } } }
+    var MASKS = [function (x, y) { return (x + y) % 2 === 0; }, function (x, y) { return y % 2 === 0; }, function (x) { return x % 3 === 0; },
+      function (x, y) { return (x + y) % 3 === 0; }, function (x, y) { return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0; },
+      function (x, y) { return x * y % 2 + x * y % 3 === 0; }, function (x, y) { return (x * y % 2 + x * y % 3) % 2 === 0; },
+      function (x, y) { return ((x + y) % 2 + x * y % 3) % 2 === 0; }];
+    function applyMask(m) { for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) if (!F[y][x] && MASKS[m](x, y)) M[y][x] = !M[y][x]; }
+    function penalty() { var p = 0, dark = 0, x, y;
+      for (y = 0; y < size; y++) { var run = 1; for (x = 1; x < size; x++) { if (M[y][x] === M[y][x - 1]) { run++; if (run === 5) p += 3; else if (run > 5) p++; } else run = 1; } }
+      for (x = 0; x < size; x++) { run = 1; for (y = 1; y < size; y++) { if (M[y][x] === M[y - 1][x]) { run++; if (run === 5) p += 3; else if (run > 5) p++; } else run = 1; } }
+      for (y = 0; y < size - 1; y++) for (x = 0; x < size - 1; x++) { var c = M[y][x]; if (c === M[y][x + 1] && c === M[y + 1][x] && c === M[y + 1][x + 1]) p += 3; }
+      for (y = 0; y < size; y++) for (x = 0; x < size; x++) if (M[y][x]) dark++;
+      p += Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10; return p; }
+    var best = 0, bestP = Infinity;
+    for (var m = 0; m < 8; m++) { applyMask(m); format(m); var pp = penalty(); if (pp < bestP) { bestP = pp; best = m; } applyMask(m); }
+    applyMask(best); format(best);
+    return M;
+  }
+  function svg(text, farbe) {
+    var M = make(text), s = M.length, d = '';
+    for (var y = 0; y < s; y++) for (var x = 0; x < s; x++) if (M[y][x]) d += 'M' + x + ' ' + y + 'h1v1h-1z';
+    return '<svg viewBox="-3 -3 ' + (s + 6) + ' ' + (s + 6) + '" shape-rendering="crispEdges" role="img" aria-label="QR-Code zu ' + text.replace(/"/g, '') + '">' +
+      '<rect x="-3" y="-3" width="' + (s + 6) + '" height="' + (s + 6) + '" fill="#fff"/><path fill="' + (farbe || '#1A1A1A') + '" d="' + d + '"/></svg>';
+  }
+  return { make: make, svg: svg };
+})();
+
+(function () {
+  var url = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+  var qr = document.getElementById('qr');
+  try { qr.innerHTML = QR.svg(url, '#1A1A1A'); } catch (e) { qr.parentNode.style.display = 'none'; }
+  document.getElementById('adresse').textContent = url.replace(/^https?:\/\//, '');
+  document.querySelectorAll('.stand[data-key]').forEach(function (st) {
+    try {
+      var key = st.dataset.key, g = JSON.parse(localStorage.getItem(key) || 'null');
+      if (!g || !g.stand || !Object.keys(g.stand).length) return;
+      var gesamt = g.gesamt || 1, richtig = 0;
+      for (var k in g.stand) if (g.stand[k]) richtig++;
+      st.textContent = richtig + ' von ' + gesamt + ' Aufgaben richtig gelöst';
+      document.querySelector('.balken i[data-key="' + key + '"]').style.width = Math.min(100, Math.round(richtig / gesamt * 100)) + '%';
+    } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

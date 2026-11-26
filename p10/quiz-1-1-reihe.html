@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2B4A5E">
+<title>Quiz: Die Reihenschaltung · Physik 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Aufbau wie die Vorlage – Farben: Frau Wadels Palette */
+  :root {
+    --tief: #2B4A5E; --blau: #6C9EBC; --blau-d: #4A7896; --rot: #C8344F; --gruen: #23946D; --orange: #E8822A; --lila: #9B7FD6;
+    --pfirsich: #FDE9DC; --grau: #F2F2F2; --dunkel: #1A1A1A; --text2: #5C6670;
+    --orange-hell: #FDF0E4; --gruen-hell: #E2F3EC; --rot-hell: #FBE8EC; --lila-hell: #F0EBFA; --blau-hell: #E8F1F6;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { background: var(--tief); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--tief); color: var(--dunkel); font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 17px; line-height: 1.42; padding-bottom: max(30px, env(safe-area-inset-bottom)); -webkit-tap-highlight-color: transparent; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+  header { color: #fff; max-width: 680px; margin: 0 auto; padding: 12px 14px 4px; }
+  header small { opacity: .85; display: block; font-size: 13px; }
+  header h1 { margin: 2px 0 8px; font-size: 21px; line-height: 1.22; font-weight: 800; }
+  .zurStart { display: inline-block; margin: 0 0 6px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.18); color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; }
+  .teilnav { display: flex; gap: 6px; flex-wrap: wrap; margin: 2px 0 8px; }
+  .teilnav button { border: 0; border-radius: 999px; padding: 6px 12px; font-size: 14px; font-weight: 700; background: rgba(255,255,255,.14); color: #fff; min-height: 36px; }
+  .teilnav button.an { background: var(--orange); color: #fff; }
+  .fort { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  .fort .balken { flex: 1; height: 10px; border-radius: 6px; background: rgba(255,255,255,.18); overflow: hidden; }
+  .fort .balken i { display: block; height: 100%; width: 0; background: var(--orange); border-radius: 6px; transition: width .3s; }
+
+  main { max-width: 680px; margin: 0 auto; padding: 8px 12px; }
+  .karte { background: #fff; border-radius: 16px; padding: 14px 14px 16px; box-shadow: 0 4px 14px rgba(0,0,0,.22); animation: rein .28s ease-out; }
+  @keyframes rein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .meta .nr { color: var(--lila); text-decoration: underline; text-underline-offset: 3px; font-size: 19px; font-weight: 700; order: -1; margin-right: auto; }
+  .meta .teil { display: none; }
+  .tag { font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  .t-em { background: var(--blau-hell); color: var(--blau-d); }
+  .t-ind { background: var(--orange-hell); color: #B4591A; }
+  .t-strom { background: var(--lila-hell); color: #6F57B8; }
+  .t-lenz { background: var(--gruen-hell); color: #1C7454; }
+  .t-wz, .t-entst { background: var(--blau-hell); color: var(--blau-d); }
+  .t-zeit, .t-alltag { background: var(--orange-hell); color: #B4591A; }
+  .t-feld, .t-schlitz { background: var(--lila-hell); color: #6F57B8; }
+  .t-alle, .t-brems, .t-energie { background: var(--gruen-hell); color: #1C7454; }
+  .t-aufbau, .t-si { background: var(--blau-hell); color: var(--blau-d); }
+  .t-su { background: var(--orange-hell); color: #B4591A; }
+  .t-sr { background: var(--lila-hell); color: #6F57B8; }
+  .t-vorgang { background: var(--lila-hell); color: #6F57B8; }
+  .t-pole { background: var(--rot-hell); color: #A12A40; }
+
+  .aufgabe { background: var(--grau); border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; font-size: 17px; }
+  .klein, .aufgabe .klein { font-size: 14.5px; color: var(--text2); }
+  .karte h2 { margin: 0 0 8px; font-size: 21px; color: var(--tief); font-weight: 800; }
+  p { margin: 8px 0; }
+
+  /* Merke */
+  .merke { border: 2.5px solid var(--orange); background: var(--orange-hell); border-radius: 14px; padding: 10px 14px; margin: 8px 0; }
+  .merke h3 { margin: 0 0 6px; color: var(--orange); font-size: 18px; font-weight: 800; }
+  .merke ol { margin: 4px 0; padding-left: 22px; }
+  .merke li { margin: 3px 0; }
+  .merke .regel { background: #fff; border-radius: 10px; padding: 8px 10px; margin: 8px 0 4px; font-weight: 700; }
+
+  /* Ursache-Wirkungs-Kette */
+  ol.kette { list-style: none; margin: 8px 0 4px; padding: 0; }
+  ol.kette li { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 6px; opacity: 0; animation: kette .35s ease-out forwards; }
+  ol.kette .n { flex: none; width: 26px; height: 26px; border-radius: 50%; background: #E3E6EA; color: var(--dunkel); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; font-size: 14.5px; }
+  ol.kette li.u .n { background: var(--orange); color: #fff; }
+  ol.kette li.w .n { background: var(--gruen); color: #fff; }
+  ol.kette .lab { font-weight: 700; }
+  ol.kette li.u .lab { color: #B4591A; }
+  ol.kette li.w .lab { color: var(--gruen); }
+  @keyframes kette { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+  .pn { color: var(--rot); font-weight: 700; }
+  .ps { color: var(--gruen); font-weight: 700; }
+
+  /* Auswahl */
+  ul.mc { list-style: none; margin: 8px 0; padding: 0; }
+  ul.mc li { margin: 7px 0; }
+  ul.mc button { width: 100%; text-align: left; display: flex; gap: 10px; align-items: flex-start; border: 2px solid #D9DDE2; background: #fff; border-radius: 12px; padding: 10px 12px; font-size: 16.5px; min-height: 46px; }
+  ul.mc .kx { flex: none; width: 22px; height: 22px; border: 2px solid #9AA4AE; margin-top: 1px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: #fff; border-radius: 50%; }
+  ul.mc.mehr .kx { border-radius: 5px; }
+  ul.mc button.an { border-color: var(--blau-d); background: var(--blau-hell); }
+  ul.mc button.an .kx { background: var(--blau-d); border-color: var(--blau-d); }
+  ul.mc button.r { border-color: var(--gruen); background: var(--gruen-hell); }
+  ul.mc button.r .kx { background: var(--gruen); border-color: var(--gruen); }
+  ul.mc button.f { border-color: var(--rot); background: var(--rot-hell); }
+  ul.mc button.f .kx { background: var(--rot); border-color: var(--rot); }
+  ul.mc button.fehlt { border-style: dashed; border-color: var(--gruen); }
+  ul.mc button:disabled { cursor: default; color: inherit; }
+  .fb { font-size: 14.5px; margin: 3px 4px 0 34px; color: #444; }
+
+  /* Knöpfe + Rückmeldung */
+  .qknopf { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .qknopf button { border: 0; border-radius: 10px; padding: 10px 14px; font-size: 15.5px; font-weight: 700; min-height: 44px; }
+  .qknopf .pr { background: var(--blau-d); color: #fff; }
+  .qknopf .zeig, .qknopf .noch { background: #E3E6EA; color: var(--dunkel); }
+  .qknopf .zeig.warn { background: var(--orange-hell); outline: 2px solid var(--orange); }
+  .qknopf button:disabled { opacity: .35; cursor: default; }
+  .rueck { margin-top: 10px; border-radius: 10px; padding: 9px 12px; font-size: 16px; animation: rein .25s ease; }
+  .rueck:empty { display: none; }
+  .rueck.gut { background: var(--gruen-hell); border-left: 5px solid var(--gruen); }
+  .rueck.falsch { background: var(--rot-hell); border-left: 5px solid var(--rot); }
+  .rueck.fast { background: var(--orange-hell); border-left: 5px solid var(--orange); }
+  .warum { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(0,0,0,.15); color: #273540; }
+
+  /* Lückentext */
+  .speicher { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 10px; padding: 9px; background: #fff; border: 2px dashed #C9D0D6; border-radius: 12px; }
+  .speicher .ws { width: 100%; font-size: 13px; font-weight: 700; color: var(--text2); letter-spacing: .04em; text-transform: uppercase; }
+  .speicher button { border: 2px solid #BCC5CD; background: #fff; border-radius: 999px; padding: 6px 13px; font-size: 16px; min-height: 40px; }
+  .speicher button.weg { visibility: hidden; }
+  .lt p { margin: 6px 0; line-height: 2.25; }
+  button.luecke { display: inline-block; min-width: 120px; min-height: 34px; vertical-align: middle; border: 0; border-bottom: 2.5px solid #8A99A6; background: #F3F6F8;
+    border-radius: 6px 6px 0 0; font-size: 16.5px; padding: 2px 8px; color: var(--blau-d); font-weight: 700; line-height: 1.5; }
+  button.luecke.ziel { background: var(--orange-hell); border-bottom-color: var(--orange); }
+  button.luecke.r { background: var(--gruen-hell); border-bottom-color: var(--gruen); color: var(--gruen); }
+  button.luecke.f { background: var(--rot-hell); border-bottom-color: var(--rot); color: var(--rot); }
+
+  /* Tabelle */
+  .tab { width: 100%; border-collapse: separate; border-spacing: 0 7px; margin: 0 0 4px; }
+  .tab th { font-size: 13px; color: var(--text2); font-weight: 700; text-align: center; padding: 0 4px; }
+  .tab td { border-top: 2px solid #E1E5E9; border-bottom: 2px solid #E1E5E9; padding: 8px 8px; vertical-align: middle; }
+  .tab td:first-child { border-left: 2px solid #E1E5E9; border-radius: 12px 0 0 12px; }
+  .tab td:last-child { border-right: 2px solid #E1E5E9; border-radius: 0 12px 12px 0; }
+  .tab td.wahl { text-align: center; white-space: nowrap; width: 1%; }
+  .seg { display: inline-flex; border: 2px solid #D9DDE2; border-radius: 10px; overflow: hidden; background: #fff; }
+  .seg button { border: 0; background: #fff; padding: 7px 12px; font-size: 15.5px; min-height: 40px; color: var(--dunkel); }
+  .seg button + button { border-left: 2px solid #D9DDE2; }
+  .seg button.an { background: var(--blau-d); color: #fff; font-weight: 700; }
+  .seg button.r { background: var(--gruen); color: #fff; font-weight: 700; }
+  .seg button.f { background: var(--rot); color: #fff; font-weight: 700; }
+  .seg button.fehlt { box-shadow: inset 0 0 0 3px var(--gruen); }
+  .seg button:disabled { cursor: default; }
+  @media (max-width: 560px) {
+    .tab, .tab tbody { display: block; }
+    .tab thead { display: none; }
+    .tab tr { display: block; border: 2px solid #E1E5E9; border-radius: 12px; padding: 8px 10px; margin: 7px 0; }
+    .tab td, .tab td:first-child, .tab td:last-child { display: block; border: 0; border-radius: 0; padding: 2px 0; }
+    .tab td.wahl { text-align: left; width: auto; margin-top: 4px; }
+    .tab td.wahl::before { content: attr(data-titel); font-size: 14px; color: var(--text2); margin-right: 8px; }
+  }
+
+  /* Ordnen */
+  ol.ord { list-style: none; padding: 0; margin: 6px 0; }
+  ol.ord li { margin: 5px 0; }
+  ol.ord button { width: 100%; text-align: left; border: 2px solid #D9DDE2; background: #fff; border-radius: 12px; padding: 8px 10px; display: flex; gap: 9px; align-items: flex-start; font-size: 16px; min-height: 44px; }
+  ol.ord .num { flex: none; width: 26px; height: 26px; border-radius: 50%; background: #E3E6EA; display: inline-flex; align-items: center; justify-content: center; font-size: 14.5px; font-weight: 700; }
+  ol.ord button.an { border-color: var(--blau-d); background: var(--blau-hell); }
+  ol.ord button.an .num { background: var(--blau-d); color: #fff; }
+  ol.ord button.r { border-color: var(--gruen); background: var(--gruen-hell); }
+  ol.ord button.r .num { background: var(--gruen); color: #fff; }
+  ol.ord button.f { border-color: var(--rot); background: var(--rot-hell); }
+  ol.ord button.f .num { background: var(--rot); color: #fff; }
+  ol.ord button:disabled { cursor: default; }
+
+  /* Fehler finden */
+  .satz { font-size: 18px; line-height: 2.1; background: #fff; border: 2px solid #E1E5E9; border-radius: 12px; padding: 8px 12px; margin-bottom: 8px; }
+  button.stelle { border: 0; background: var(--orange-hell); border-bottom: 2px dashed var(--orange); border-radius: 6px 6px 0 0; padding: 1px 6px; font-weight: 700; font-size: 17px; }
+  button.stelle.geaendert { background: var(--blau-hell); border-bottom-color: var(--blau-d); color: var(--blau-d); }
+  button.stelle.r { background: var(--gruen-hell); border-bottom: 2px solid var(--gruen); color: var(--gruen); }
+  button.stelle.f { background: var(--rot-hell); border-bottom: 2px solid var(--rot); color: var(--rot); }
+  .wahlbox { flex-wrap: wrap; gap: 6px; margin: 8px 0; padding: 8px 10px; background: var(--orange-hell); border-radius: 12px; }
+  .wahlbox .klein { width: 100%; font-weight: 700; color: #8A4A12; }
+  .wahlbox button { border: 2px solid #EDC29C; background: #fff; border-radius: 999px; padding: 6px 13px; font-size: 16px; min-height: 40px; }
+
+  /* Pole */
+  .pole-bild { background: #FBFCFD; border: 2px solid #E1E5E9; border-radius: 12px; padding: 4px; margin: 6px 0; }
+  .pole-bild svg { display: block; width: 100%; max-width: 480px; margin: 0 auto; height: auto; max-height: 340px; user-select: none; touch-action: manipulation; }
+  .slot { cursor: pointer; }
+  .pole-zeile { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; font-size: 15px; color: var(--text2); }
+
+  /* Start / Ende */
+  .gross h2 { font-size: 22px; }
+  .teilliste { display: grid; gap: 8px; margin: 12px 0 14px; }
+  .teilliste div { display: flex; gap: 10px; align-items: center; font-size: 15.5px; }
+  .teilliste b { flex: none; min-width: 78px; text-align: center; font-size: 12.5px; border-radius: 999px; padding: 3px 10px; }
+  .teilliste div:nth-child(1) b { background: var(--blau-hell); color: var(--blau-d); }
+  .teilliste div:nth-child(2) b { background: var(--gruen-hell); color: #1C7454; }
+  .teilliste div:nth-child(3) b { background: var(--orange-hell); color: #B4591A; }
+  .teilliste div:nth-child(4) b { background: var(--lila-hell); color: #6F57B8; }
+  .startknopf { display: grid; gap: 8px; margin-top: 10px; }
+  .startknopf button, .startknopf a { display: block; width: 100%; text-align: center; border: 0; border-radius: 999px; min-height: 52px; padding: 13px 18px; font-size: 18px; font-weight: 700; text-decoration: none;
+    background: #E3E6EA; color: var(--dunkel); }
+  .startknopf .haupt { background: linear-gradient(135deg, #E8822A, #C8344F); color: #fff; }
+  .ergebnis { font-size: 44px; font-weight: 800; color: var(--gruen); text-align: center; line-height: 1; margin: 12px 0 4px; }
+  .gross .ergebnis + .klein { text-align: center; }
+  .liste { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+  .liste button { border: 2px solid #D9DDE2; background: #fff; border-radius: 999px; padding: 5px 12px; font-size: 14.5px; min-height: 38px; }
+
+  /* Navigation */
+  nav.unten { max-width: 680px; margin: 10px auto 0; padding: 0 12px; }
+  nav.unten .wrap { display: flex; justify-content: space-between; gap: 10px; }
+  nav.unten button { border: 0; border-radius: 12px; padding: 10px 18px; font-size: 16.5px; font-weight: 700; min-height: 48px; background: rgba(255,255,255,.18); color: #fff; }
+  nav.unten #vor { background: #fff; color: var(--tief); }
+  nav.unten #vor.jetzt { background: var(--orange); color: #fff; box-shadow: 0 0 0 4px rgba(232,130,42,.35); }
+  nav.unten button:disabled { opacity: .3; cursor: default; }
+  @media (prefers-reduced-motion: reduce) { .karte, ol.kette li, .rueck { animation: none; opacity: 1; } .fort .balken i { transition: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="zurStart" href="index.html">‹ Startseite</a>
+  <small>Physik 10 · 1.1 Die Reihenschaltung · Kurzquiz</small>
+  <h1>Quiz: Die Reihenschaltung</h1>
+  <div class="teilnav" id="teilnav"></div>
+  <div class="fort"><div class="balken"><i id="balken"></i></div><span id="fortText"></span></div>
+</header>
+
+<main id="karte"></main>
+
+<nav class="unten"><div class="wrap">
+  <button id="zur" type="button">‹ Zurück</button>
+  <button id="vor" type="button">Weiter ›</button>
+</div></nav>
+
+<script>
+/* =====================================================================
+   Physik 10 · 2.3 Quiz: Induktion und Regel von Lenz
+   Erklärungen immer als Kette: 0 Ursache → … → Wirkung.
+   Richtung nur über Pole (Abstoßung/Anziehung).
+   ===================================================================== */
+var NP = '<span class="pn">Nordpol</span>', SP = '<span class="ps">Südpol</span>';
+function polName(p) { return p === 'N' ? NP : SP; }
+function anders(p) { return p === 'N' ? 'S' : 'N'; }
+function K(schritte, w) {
+  if (w === undefined) w = 2;
+  return '<ol class="kette">' + schritte.map(function (s, i) {
+    var cls = i === 0 ? 'u' : (i === w ? 'w' : ''), lab = i === 0 ? '<span class="lab">Ursache:</span> ' : (i === w ? '<span class="lab">Wirkung:</span> ' : '');
+    return '<li class="' + cls + '" style="animation-delay:' + (i * 0.3).toFixed(2) + 's"><span class="n">' + i + '</span><span>' + lab + s + '</span></li>';
+  }).join('') + '</ol>';
+}
+var TAGS = { si: ['t-si', 'Stromstärke'], su: ['t-su', 'Spannung'], sr: ['t-sr', 'Gesetze'], alltag: ['t-alltag', 'Alltag'] };
+var TEILE = { A: 'Kurzquiz' };
+var START = { titel: 'Die Reihenschaltung', text: 'Fünf kurze Fragen zu Stromstärke, Spannung und Widerstand in der Reihenschaltung.', teile: [ ['Kurzquiz', '5 Fragen'] ] };
+
+function K_EM(ursache, folge) {
+  return K([ursache || 'Es fließt ein elektrischer Strom.', 'Um den Leiter entsteht ein Magnetfeld.'].concat(folge ? [folge] : []), 1) +
+    'Das ist <b>Elektromagnetismus</b>: Immer wenn ein Strom fließt, entsteht ein Magnetfeld.';
+}
+function K_POL(obj, pol, bew, wer) {
+  var o = obj === 'spule' ? 'in der Spule' : 'im Ring', O = obj === 'spule' ? 'Die Spule' : 'Der Ring';
+  var start = wer === 'ring' ? 'Der Ring wird auf den ' + polName(pol) + ' des ruhenden Magneten zugeschoben.'
+    : 'Der Magnet wird mit dem ' + polName(pol) + (bew === 'hin' ? ' hinbewegt.' : ' weggezogen.');
+  return K([start, 'Die Magnetfeldstärke ' + o + ' ändert sich.',
+    'Es entsteht eine Induktionsspannung; im geschlossenen Stromkreis fließt ein Induktionsstrom.',
+    'Der Induktionsstrom erzeugt ein eigenes Magnetfeld – ' + (obj === 'spule' ? 'die Spule' : 'der Ring') + ' wird zum Magneten.',
+    bew === 'hin' ? O + ' zeigt dem Magneten einen ' + polName(pol) + ': gleichnamige Pole → <b>Abstoßung</b>.'
+                  : O + ' zeigt dem Magneten einen ' + polName(anders(pol)) + ': ungleichnamige Pole → <b>Anziehung</b>.'], 4);
+}
+var MERKE_IND = '<div class="merke"><h3>Merke: Elektromagnetische Induktion</h3><ol>' +
+  '<li>Ändert sich die <b>Magnetfeldstärke</b> in einer Spule (z. B. weil sich ein Magnet oder die Spule bewegt), …</li>' +
+  '<li>… entsteht zwischen den Enden der Spule eine <b>Induktionsspannung</b> U<sub>ind</sub>.</li>' +
+  '<li>Ist der Stromkreis <b>geschlossen</b>, fließt ein <b>Induktionsstrom</b> I<sub>ind</sub>.</li></ol></div>';
+var MERKE_EM = '<div class="merke"><h3>Merke: Elektromagnetismus</h3>Immer wenn ein elektrischer <b>Strom</b> fließt, entsteht um den Leiter ein <b>Magnetfeld</b>. ' +
+  'Eine Spule, durch die Strom fließt, wird so zum Magneten (Elektromagnet).</div>';
+
+/* =====================================================================
+   DIE KARTEN
+   ===================================================================== */
+var KARTEN = [
+  { typ: 'start' },
+  { teil: 'A', tag: 'si', typ: 'einzel', frage: 'Zwei Lampen sind in <b>Reihe</b> geschaltet. Was gilt für die Stromstärke?',
+    a: [ { t: 'Sie ist an jeder Stelle des Stromkreises gleich groß.', ok: true },
+         { t: 'Sie ist vor der ersten Lampe am größten.', fb: 'Der Strom wird in den Lampen nicht „verbraucht“ – er ist überall gleich.' },
+         { t: 'Sie teilt sich auf die beiden Lampen auf.', fb: 'Aufteilen kann sich der Strom nur an einer Verzweigung – die gibt es in der Reihenschaltung nicht.' },
+         { t: 'Sie ist hinter der zweiten Lampe null.', fb: 'Dann würde ja kein Strom zurück zur Quelle fließen.' } ],
+    warum: 'In der Reihenschaltung gibt es nur <b>einen</b> Weg für den Strom → die <b>Stromstärke ist überall gleich</b>.' },
+  { teil: 'A', tag: 'su', typ: 'einzel', frage: 'Zwei Lampen sind in Reihe an 12 V angeschlossen. An Lampe 1 misst Malik 4,5 V. Wie groß ist die Spannung an Lampe 2?',
+    a: [ { t: '7,5 V', ok: true },
+         { t: '12 V', fb: 'Die Gesamtspannung teilt sich auf beide Lampen auf.' },
+         { t: '4,5 V', fb: 'Nur bei gleichen Lampen wären beide Spannungen gleich – und dann zusammen 12 V.' },
+         { t: '16,5 V', fb: 'Die Teilspannungen ergeben zusammen die Gesamtspannung – sie können nicht größer sein.' } ],
+    warum: 'U<sub>ges</sub> = U<sub>1</sub> + U<sub>2</sub><br>U<sub>2</sub> = U<sub>ges</sub> − U<sub>1</sub> = 12 V − 4,5 V = <b>7,5 V</b>' },
+  { teil: 'A', tag: 'sr', typ: 'einzel', frage: 'Die Widerstände R<sub>1</sub> = 22 Ω und R<sub>2</sub> = 47 Ω sind in Reihe geschaltet. Wie groß ist der Gesamtwiderstand?',
+    a: [ { t: '69 Ω', ok: true },
+         { t: '25 Ω', fb: 'In der Reihenschaltung werden die Widerstände addiert, nicht subtrahiert.' },
+         { t: '15 Ω', fb: 'Kleiner als der kleinste Einzelwiderstand wird R<sub>ges</sub> nur bei der Parallelschaltung.' },
+         { t: '47 Ω', fb: 'Beide Widerstände zählen – sie werden addiert.' } ],
+    warum: 'R<sub>ges</sub> = R<sub>1</sub> + R<sub>2</sub> = 22 Ω + 47 Ω = <b>69 Ω</b>' },
+  { teil: 'A', tag: 'sr', typ: 'luecke', frage: 'Ergänze die Gesetze der Reihenschaltung.',
+    saetze: [ 'Die [Stromstärke] ist überall gleich groß.', 'Die Gesamtspannung ist die [Summe] der Teilspannungen.', 'Der Gesamtwiderstand ist [größer] als jeder Einzelwiderstand.' ],
+    extra: [ 'Spannung', 'Differenz', 'kleiner' ],
+    warum: 'I = konstant · U<sub>ges</sub> = U<sub>1</sub> + U<sub>2</sub> · R<sub>ges</sub> = R<sub>1</sub> + R<sub>2</sub>' },
+  { teil: 'A', tag: 'alltag', typ: 'einzel', frage: 'Bei einer alten Lichterkette sind alle Lämpchen in Reihe geschaltet. Ein Lämpchen brennt durch. Was passiert?',
+    a: [ { t: 'Alle Lämpchen gehen aus – der Stromkreis ist unterbrochen.', ok: true },
+         { t: 'Nur das kaputte Lämpchen geht aus.', fb: 'So wäre es bei einer Parallelschaltung.' },
+         { t: 'Die anderen Lämpchen leuchten heller.', fb: 'Es fließt gar kein Strom mehr.' } ],
+    warum: 'In der Reihenschaltung gibt es nur einen Weg für den Strom. Ist er an einer Stelle unterbrochen, fließt <b>nirgends</b> mehr Strom.' },
+  { typ: 'ende' }
+];
+
+/* =====================================================================
+   TECHNIK
+   ===================================================================== */
+var SPEICHER = 'wadel-p10-quiz-1-1-reihe-v1';
+var STAND = {}, ERST = {}, I = 0;
+var FRAGEN = [], BONUS = [];
+KARTEN.forEach(function (k, i) { if (!k.tag) return; if (k.teil === 'D') { k.nr = BONUS.length + 1; k.bonus = true; BONUS.push(i); } else { k.nr = FRAGEN.length + 1; FRAGEN.push(i); } });
+var I_ENDE = KARTEN.map(function (k) { return k.typ; }).indexOf('ende');
+try { var g = JSON.parse(localStorage.getItem(SPEICHER) || 'null'); if (g) { STAND = g.stand || {}; ERST = g.erst || {}; I = Math.min(g.i || 0, KARTEN.length - 1); } } catch (e) {}
+function speichern() { try { localStorage.setItem(SPEICHER, JSON.stringify({ i: I, stand: STAND, erst: ERST, gesamt: FRAGEN.length + BONUS.length })); } catch (e) {} }
+
+var $karte = document.getElementById('karte'), $vor = document.getElementById('vor'), $zur = document.getElementById('zur');
+function mischen(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+function btn(cls, html) { var b = el('button', cls, html); b.type = 'button'; return b; }
+
+function merke(ok) {
+  STAND[I] = ok; if (!(I in ERST)) ERST[I] = ok;
+  if (ok) $vor.classList.add('jetzt');
+  speichern(); kopf();
+}
+function knoepfe(box) {
+  var w = el('div', 'qknopf'), k = { pr: btn('pr', 'Überprüfen'), zeig: btn('zeig', 'Lösung anzeigen'), noch: btn('noch', 'Nochmal'), rk: el('div', 'rueck'), warn: false };
+  k.noch.hidden = true; w.appendChild(k.pr); w.appendChild(k.zeig); w.appendChild(k.noch); box.appendChild(w); box.appendChild(k.rk);
+  k.zeig.addEventListener('click', function () {
+    if (!k.warn) { k.warn = true; k.zeig.classList.add('warn'); k.zeig.textContent = 'Erst selbst probieren! (nochmal tippen)'; return; }
+    k.warn = false; k.zeig.classList.remove('warn'); k.zeig.textContent = 'Lösung anzeigen';
+    STAND[I] = false; if (!(I in ERST)) ERST[I] = false; speichern(); kopf();
+    if (k.loesung) k.loesung();
+  });
+  return k;
+}
+function rueck(k, art, text, warum) { k.rk.className = 'rueck ' + art; k.rk.innerHTML = text + (warum ? '<div class="warum">' + warum + '</div>' : ''); }
+var LOB = ['Richtig!', 'Genau!', 'Super, stimmt!', 'Sehr gut!', 'Richtig – weiter so!'];
+function lob() { return '<b>' + LOB[Math.floor(Math.random() * LOB.length)] + '</b>'; }
+function fertig(k) { k.pr.disabled = true; k.zeig.disabled = true; k.noch.hidden = false; }
+function bewerten(k, ok, warum, falschText) { merke(ok); fertig(k);
+  if (ok) rueck(k, 'gut', lob(), warum); else rueck(k, 'falsch', falschText || '<b>Leider noch nicht richtig.</b> Lies die Erklärung und probier es dann nochmal.', warum); }
+
+/* ---------- Auswahl ---------- */
+function baueMC(box, q) {
+  box.appendChild(el('div', 'aufgabe', q.frage + (q.typ === 'mehr' ? ' <span class="klein">(mehrere Antworten richtig)</span>' : '')));
+  var ul = el('ul', 'mc ' + q.typ); box.appendChild(ul);
+  var k = knoepfe(box), liste = [];
+  function aufbauen() {
+    ul.innerHTML = ''; liste = []; k.rk.className = 'rueck'; k.rk.innerHTML = '';
+    mischen(q.a).forEach(function (a) {
+      var li = el('li'), b = btn('', '<span class="kx"></span><span>' + a.t + '</span>');
+      b.onclick = function () { if (q.typ === 'einzel') liste.forEach(function (x) { if (x.b !== b) x.b.classList.remove('an'); }); b.classList.toggle('an'); };
+      li.appendChild(b); ul.appendChild(li); liste.push({ b: b, a: a, li: li });
+    });
+    k.pr.disabled = false; k.zeig.disabled = false; k.noch.hidden = true;
+  }
+  function zeigen(alleAuf) {
+    var alle = true;
+    liste.forEach(function (x) {
+      var an = x.b.classList.contains('an'); x.b.disabled = true;
+      if (an) { x.b.classList.add(x.a.ok ? 'r' : 'f'); x.b.querySelector('.kx').textContent = x.a.ok ? '✓' : '✗';
+        if (!x.a.ok) { alle = false; if (x.a.fb) x.li.appendChild(el('div', 'fb', x.a.fb)); } }
+      else if (x.a.ok) { alle = false; x.b.classList.add(alleAuf ? 'r' : 'fehlt'); if (alleAuf) x.b.querySelector('.kx').textContent = '✓'; }
+    });
+    return alle;
+  }
+  k.pr.onclick = function () {
+    if (!liste.some(function (x) { return x.b.classList.contains('an'); })) { rueck(k, 'fast', 'Wähle zuerst eine Antwort aus.'); return; }
+    var ok = zeigen(false);
+    bewerten(k, ok, q.warum, q.typ === 'mehr' && !ok ? '<b>Noch nicht ganz.</b> Gestrichelt umrandet: Das hättest du auch ankreuzen müssen.' : null);
+  };
+  k.loesung = function () { liste.forEach(function (x) { x.b.classList.toggle('an', !!x.a.ok); }); zeigen(true); fertig(k); rueck(k, 'fast', '<b>So ist es richtig:</b>', q.warum); };
+  k.noch.onclick = aufbauen; aufbauen();
+}
+
+/* ---------- Lückentext ---------- */
+function baueLuecke(box, q) {
+  box.appendChild(el('div', 'aufgabe', q.frage + '<br><span class="klein">Tippe auf ein Wort – es kommt in die markierte Lücke. Tippe auf eine gefüllte Lücke, um sie wieder zu leeren.</span>'));
+  var lt = el('div', 'lt'), ws = el('div', 'speicher'); box.appendChild(lt); box.appendChild(ws);
+  var k = knoepfe(box), luecken = [], ziel = null;
+  function setZiel(b) { luecken.forEach(function (x) { x.classList.toggle('ziel', x === b); }); ziel = b; }
+  function naechstesZiel() { var f = luecken.filter(function (x) { return !x.wort; })[0]; setZiel(f || null); }
+  function aufbauen() {
+    lt.innerHTML = ''; ws.innerHTML = '<div class="ws">Wortspeicher</div>'; luecken = []; k.rk.className = 'rueck'; k.rk.innerHTML = '';
+    q.saetze.forEach(function (s) {
+      var p = el('p'), teile = s.split(/\[([^\]]+)\]/);
+      teile.forEach(function (t, i) {
+        if (i % 2 === 0) { p.appendChild(document.createTextNode(t)); return; }
+        var b = btn('luecke', ''); b.dataset.soll = t; b.wort = null;
+        b.onclick = function () { if (b.disabled) return; if (b.wort) { b.wort.classList.remove('weg'); b.wort = null; b.textContent = ''; } setZiel(b); };
+        p.appendChild(b); luecken.push(b);
+      });
+      lt.appendChild(p);
+    });
+    mischen(luecken.map(function (b) { return b.dataset.soll; }).concat(q.extra || [])).forEach(function (w) {
+      var b = btn('', w);
+      b.onclick = function () { var z = ziel && !ziel.wort ? ziel : luecken.filter(function (x) { return !x.wort; })[0];
+        if (!z) return; z.wort = b; z.textContent = w; b.classList.add('weg'); naechstesZiel(); };
+      ws.appendChild(b);
+    });
+    naechstesZiel(); k.pr.disabled = false; k.zeig.disabled = false; k.noch.hidden = true;
+  }
+  function zeigen(alleAuf) {
+    var alle = true; setZiel(null);
+    luecken.forEach(function (b) { b.disabled = true;
+      if (alleAuf) { b.textContent = b.dataset.soll; b.classList.add('r'); return; }
+      var ok = b.textContent === b.dataset.soll; b.classList.add(ok ? 'r' : 'f'); if (!ok) alle = false; });
+    ws.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+    return alle;
+  }
+  k.pr.onclick = function () {
+    if (luecken.some(function (b) { return !b.wort; })) { rueck(k, 'fast', 'Fülle zuerst alle Lücken.'); return; }
+    bewerten(k, zeigen(false), q.warum);
+  };
+  k.loesung = function () { zeigen(true); fertig(k); rueck(k, 'fast', '<b>So ist es richtig:</b>', q.warum); };
+  k.noch.onclick = aufbauen; aufbauen();
+}
+
+/* ---------- Tabelle ---------- */
+function baueTabelle(box, q) {
+  box.appendChild(el('div', 'aufgabe', q.frage));
+  var tab = el('table', 'tab'); box.appendChild(tab);
+  var k = knoepfe(box), wahl = [];
+  function aufbauen() {
+    k.rk.className = 'rueck'; k.rk.innerHTML = ''; wahl = [];
+    var kopfZeile = q.spalten.some(function (s) { return s.titel; }) ? '<thead><tr><th></th>' + q.spalten.map(function (s) { return '<th>' + s.titel + '</th>'; }).join('') + '</tr></thead>' : '';
+    tab.innerHTML = kopfZeile; var tb = el('tbody'); tab.appendChild(tb);
+    q.zeilen.forEach(function (z, zi) {
+      var tr = el('tr'); tr.appendChild(el('td', '', z.t)); wahl[zi] = [];
+      q.spalten.forEach(function (s, si) {
+        var td = el('td', 'wahl'); td.setAttribute('data-titel', s.titel.replace(/<[^>]+>/g, '')); var seg = el('div', 'seg');
+        s.opt.forEach(function (o, oi) { var b = btn('', o); b.onclick = function () { seg.querySelectorAll('button').forEach(function (x) { x.classList.remove('an'); }); b.classList.add('an'); wahl[zi][si] = oi; }; seg.appendChild(b); });
+        td.appendChild(seg); tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    k.pr.disabled = false; k.zeig.disabled = false; k.noch.hidden = true;
+  }
+  function zeigen(alleAuf) {
+    var alle = true;
+    tab.querySelectorAll('tbody tr').forEach(function (tr, zi) {
+      tr.querySelectorAll('.seg').forEach(function (seg, si) {
+        var soll = q.zeilen[zi].a[si], ist = wahl[zi][si];
+        seg.querySelectorAll('button').forEach(function (b, oi) { b.disabled = true; b.classList.remove('an');
+          if (alleAuf) { if (oi === soll) b.classList.add('r'); return; }
+          if (oi === ist) b.classList.add(oi === soll ? 'r' : 'f'); else if (oi === soll) b.classList.add('fehlt'); });
+        if (ist !== soll) alle = false;
+      });
+    });
+    return alle;
+  }
+  k.pr.onclick = function () {
+    var leer = q.zeilen.some(function (z, zi) { return q.spalten.some(function (s, si) { return wahl[zi][si] === undefined; }); });
+    if (leer) { rueck(k, 'fast', 'Entscheide zuerst in jeder Zeile.'); return; }
+    bewerten(k, zeigen(false), q.warum);
+  };
+  k.loesung = function () { zeigen(true); fertig(k); rueck(k, 'fast', '<b>So ist es richtig:</b>', q.warum); };
+  k.noch.onclick = aufbauen; aufbauen();
+}
+
+/* ---------- Ordnen ---------- */
+function baueOrdnen(box, q) {
+  box.appendChild(el('div', 'aufgabe', q.frage + '<br><span class="klein">Tippe die Sätze in der richtigen Reihenfolge an. Tippst du einen nummerierten Satz an, wird ab dort neu gezählt.</span>'));
+  var ol = el('ol', 'ord'); box.appendChild(ol);
+  var k = knoepfe(box), folge = [], liste = [];
+  function nummern() { liste.forEach(function (x) { var p = folge.indexOf(x.i); x.b.classList.toggle('an', p >= 0); x.b.querySelector('.num').textContent = p >= 0 ? p : ''; }); }
+  function aufbauen() {
+    ol.innerHTML = ''; liste = []; folge = []; k.rk.className = 'rueck'; k.rk.innerHTML = '';
+    var idx = q.items.map(function (_, i) { return i; }), m;
+    do { m = mischen(idx); } while (m.every(function (v, i) { return v === i; }));
+    m.forEach(function (i) {
+      var li = el('li'), b = btn('', '<span class="num"></span><span>' + q.items[i] + '</span>');
+      b.onclick = function () { var p = folge.indexOf(i); if (p >= 0) folge = folge.slice(0, p); else folge.push(i); nummern(); };
+      li.appendChild(b); ol.appendChild(li); liste.push({ b: b, i: i });
+    });
+    k.pr.disabled = false; k.zeig.disabled = false; k.noch.hidden = true;
+  }
+  function zeigen(alleAuf) {
+    if (alleAuf) { ol.innerHTML = ''; q.items.forEach(function (t, i) { var li = el('li'), b = btn('r', '<span class="num">' + i + '</span><span>' + t + '</span>'); b.disabled = true; li.appendChild(b); ol.appendChild(li); }); return true; }
+    var alle = true;
+    liste.forEach(function (x) { x.b.disabled = true; var ok = folge.indexOf(x.i) === x.i; x.b.classList.remove('an'); x.b.classList.add(ok ? 'r' : 'f'); if (!ok) alle = false; });
+    return alle;
+  }
+  k.pr.onclick = function () {
+    if (folge.length < q.items.length) { rueck(k, 'fast', 'Nummeriere zuerst alle Sätze.'); return; }
+    bewerten(k, zeigen(false), K(q.items, q.w));
+  };
+  k.loesung = function () { zeigen(true); fertig(k); rueck(k, 'fast', '<b>So ist die richtige Reihenfolge:</b>', K(q.items, q.w)); };
+  k.noch.onclick = aufbauen; aufbauen();
+}
+
+/* ---------- Fehler finden ---------- */
+function baueFehler(box, q) {
+  box.appendChild(el('div', 'aufgabe', q.frage));
+  var satz = el('div', 'satz'), wb = el('div', 'wahlbox'); box.appendChild(satz); box.appendChild(wb);
+  var k = knoepfe(box), stellen = [];
+  function oeffne(s) {
+    wb.innerHTML = '<span class="klein">Wähle das richtige Wort:</span>'; wb.style.display = 'flex';
+    stellen.forEach(function (x) { x.b.style.outline = x === s ? '2px solid ' + 'var(--orange)' : ''; });
+    mischen(s.opt).forEach(function (o) { var b = btn('', o); b.onclick = function () { s.b.textContent = o; s.ist = o; s.b.classList.toggle('geaendert', o !== s.opt[0]); s.b.style.outline = ''; wb.style.display = 'none'; }; wb.appendChild(b); });
+  }
+  function aufbauen() {
+    satz.innerHTML = ''; stellen = []; wb.style.display = 'none'; k.rk.className = 'rueck'; k.rk.innerHTML = '';
+    q.text.split(/\[\[([^\]]+)\]\]/).forEach(function (t, i) {
+      if (i % 2 === 0) { satz.appendChild(document.createTextNode(t)); return; }
+      var opt = t.split('|'), s = { opt: opt, soll: opt[1], ist: opt[0] }, b = btn('stelle', opt[0]); s.b = b;
+      b.onclick = function () { if (!b.disabled) oeffne(s); }; satz.appendChild(b); stellen.push(s);
+    });
+    k.pr.disabled = false; k.zeig.disabled = false; k.noch.hidden = true;
+  }
+  function zeigen(alleAuf) {
+    var alle = true; wb.style.display = 'none';
+    stellen.forEach(function (s) { s.b.disabled = true; s.b.style.outline = ''; s.b.classList.remove('geaendert');
+      if (alleAuf) { s.b.textContent = s.soll; s.b.classList.add('r'); return; }
+      var ok = s.ist === s.soll; s.b.classList.add(ok ? 'r' : 'f'); if (!ok) alle = false; });
+    return alle;
+  }
+  k.pr.onclick = function () {
+    if (stellen.every(function (s) { return s.ist === s.opt[0]; })) { rueck(k, 'fast', 'Tippe zuerst auf die markierte Stelle und wähle ein anderes Wort.'); return; }
+    bewerten(k, zeigen(false), q.warum);
+  };
+  k.loesung = function () { zeigen(true); fertig(k); rueck(k, 'fast', '<b>So ist es richtig:</b>', q.warum); };
+  k.noch.onclick = aufbauen; aufbauen();
+}
+
+/* ---------- Pole bestimmen ---------- */
+var FARBE = { N: '#C8344F', S: '#23946D' };
+function magnetSVG(x, y, w, h, vertikal, polVorn, vornIstEnde) {
+  /* vornIstEnde: der zum Objekt zeigende Pol liegt rechts (h) bzw. unten (v) */
+  var p1 = vornIstEnde ? anders(polVorn) : polVorn, p2 = vornIstEnde ? polVorn : anders(polVorn), s = '';
+  if (!vertikal) {
+    s += '<rect x="' + x + '" y="' + y + '" width="' + w / 2 + '" height="' + h + '" fill="' + FARBE[p1] + '"/>';
+    s += '<rect x="' + (x + w / 2) + '" y="' + y + '" width="' + w / 2 + '" height="' + h + '" fill="' + FARBE[p2] + '"/>';
+    s += '<text x="' + (x + w / 4) + '" y="' + (y + h / 2 + 6) + '" class="ml">' + p1 + '</text><text x="' + (x + 3 * w / 4) + '" y="' + (y + h / 2 + 6) + '" class="ml">' + p2 + '</text>';
+  } else {
+    s += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h / 2 + '" fill="' + FARBE[p1] + '"/>';
+    s += '<rect x="' + x + '" y="' + (y + h / 2) + '" width="' + w + '" height="' + h / 2 + '" fill="' + FARBE[p2] + '"/>';
+    s += '<text x="' + (x + w / 2) + '" y="' + (y + h / 4 + 6) + '" class="ml">' + p1 + '</text><text x="' + (x + w / 2) + '" y="' + (y + 3 * h / 4 + 6) + '" class="ml">' + p2 + '</text>';
+  }
+  return s + '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="none" stroke="#333" stroke-width="1"/>';
+}
+function pfeil(x1, y1, x2, y2) {
+  var a = Math.atan2(y2 - y1, x2 - x1), l = 9, s = '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#555" stroke-width="3" stroke-linecap="round"/>';
+  return s + '<polygon fill="#555" points="' + (x2 + Math.cos(a) * 4) + ',' + (y2 + Math.sin(a) * 4) + ' ' + (x2 - l * Math.cos(a - 0.5)) + ',' + (y2 - l * Math.sin(a - 0.5)) + ' ' + (x2 - l * Math.cos(a + 0.5)) + ',' + (y2 - l * Math.sin(a + 0.5)) + '"/>';
+}
+function slotSVG(i, x, y, beschr) {
+  return '<g class="slot" data-i="' + i + '" tabindex="0" role="button" aria-label="Pol ' + beschr + ' wählen"><circle cx="' + x + '" cy="' + y + '" r="15" fill="#fff" stroke="#9a9a9a" stroke-width="1.6" stroke-dasharray="4 3"/>' +
+    '<text x="' + x + '" y="' + (y + 6) + '" text-anchor="middle" font-size="17" font-weight="bold" fill="#777">?</text></g>';
+}
+function poleBild(s) {
+  var svg = '', h = s.lage === 'h', vb = h ? '0 0 320 200' : '0 0 320 270';
+  svg += '<style>.ml{fill:#fff;font:bold 15px "Trebuchet MS",sans-serif;text-anchor:middle}.hint{fill:#8a8a8a;font:12px "Trebuchet MS",sans-serif}</style>';
+  var rechts = s.mag === 'R', oben = s.mag === 'O', bewegtMagnet = s.wer !== 'ring';
+  if (h) {
+    var cy = 100, mx = rechts ? 234 : 6;
+    svg += magnetSVG(mx, cy - 17, 80, 34, false, s.pol, !rechts);
+    if (s.obj === 'ring') {
+      svg += '<line x1="160" y1="10" x2="160" y2="52" stroke="#bbb" stroke-width="1.5"/>';
+      svg += '<ellipse cx="160" cy="' + cy + '" rx="9" ry="48" fill="none" stroke="#A9A9A9" stroke-width="7"/>';
+      svg += slotSVG(0, 128, cy, 'links') + slotSVG(1, 192, cy, 'rechts');
+    } else {
+      for (var i = 0; i < 7; i++) svg += '<ellipse cx="' + (128 + i * 11) + '" cy="' + cy + '" rx="5" ry="34" fill="none" stroke="#B87333" stroke-width="3"/>';
+      if (s.extra === 'lampe') {
+        svg += '<polyline points="128,134 128,172 150,172" fill="none" stroke="#666" stroke-width="1.6"/><polyline points="194,134 194,172 170,172" fill="none" stroke="#666" stroke-width="1.6"/>';
+        svg += '<circle cx="160" cy="172" r="10" fill="#FFF7D6" stroke="#666" stroke-width="1.6"/><path d="M153 165 L167 179 M167 165 L153 179" stroke="#666" stroke-width="1.4"/>';
+      }
+      svg += slotSVG(0, 106, cy, 'links') + slotSVG(1, 216, cy, 'rechts');
+    }
+    if (bewegtMagnet) {
+      var hinR = !rechts, nachRechts = (s.bew === 'hin') === hinR, ax = mx + 40;
+      svg += nachRechts ? pfeil(ax - 26, 58, ax + 26, 58) : pfeil(ax + 26, 58, ax - 26, 58);
+    } else {
+      svg += '<text x="' + (mx + 40) + '" y="62" text-anchor="middle" class="hint">ruht</text>';
+      svg += rechts ? pfeil(140, 30, 186, 30) : pfeil(186, 30, 136, 30);
+    }
+  } else {
+    var ry = 130, my = oben ? 6 : 184;
+    svg += magnetSVG(143, my, 34, 80, true, s.pol, oben);
+    if (s.obj === 'ring') {
+      svg += '<line x1="112" y1="' + ry + '" x2="112" y2="4" stroke="#bbb" stroke-width="1.5"/><line x1="208" y1="' + ry + '" x2="208" y2="4" stroke="#bbb" stroke-width="1.5"/>';
+      svg += '<ellipse cx="160" cy="' + ry + '" rx="48" ry="10" fill="none" stroke="#A9A9A9" stroke-width="7"/>';
+      svg += slotSVG(0, 250, ry - 22, 'oben') + slotSVG(1, 250, ry + 22, 'unten');
+      svg += '<text x="270" y="' + (ry - 17) + '" class="hint">oben</text><text x="270" y="' + (ry + 27) + '" class="hint">unten</text>';
+      svg += '<line x1="214" y1="' + ry + '" x2="232" y2="' + ry + '" stroke="#ddd" stroke-width="1"/>';
+    } else {
+      for (var j = 0; j < 7; j++) svg += '<ellipse cx="160" cy="' + (100 + j * 11) + '" rx="34" ry="5" fill="none" stroke="#B87333" stroke-width="3"/>';
+      svg += '<path d="M126 100 C 100 100, 100 166, 126 166" fill="none" stroke="#666" stroke-width="1.6"/>';
+      svg += slotSVG(0, 250, 100, 'oben') + slotSVG(1, 250, 166, 'unten');
+      svg += '<text x="270" y="105" class="hint">oben</text><text x="270" y="171" class="hint">unten</text>';
+      if (s.extra === 'waage') {
+        svg += '<rect x="96" y="176" width="128" height="10" rx="2" fill="#d9d9d9"/><rect x="108" y="186" width="104" height="44" rx="6" fill="#ececec" stroke="#bdbdbd"/>';
+        svg += '<rect x="134" y="198" width="52" height="20" rx="3" fill="#fff" stroke="#bdbdbd"/><text x="160" y="213" text-anchor="middle" class="hint">? g</text>';
+      }
+    }
+    var ax2 = 108, nachUnten = (s.bew === 'hin') === oben, aym = my + 40;
+    svg += nachUnten ? pfeil(ax2, aym - 26, ax2, aym + 26) : pfeil(ax2, aym + 26, ax2, aym - 26);
+  }
+  return '<svg viewBox="' + vb + '" xmlns="http://www.w3.org/2000/svg">' + svg + '</svg>';
+}
+function baulePole(box, q) {
+  var s = q.s;
+  box.appendChild(el('div', 'aufgabe', q.frage + '<br><span class="klein">Tippe auf die Kreise: ? → N → S.</span>'));
+  var bild = el('div', 'pole-bild'); box.appendChild(bild);
+  var wz = null; if (s.extra === 'waage') { wz = el('div', 'pole-zeile'); box.appendChild(wz); }
+  var k = knoepfe(box), ist = [null, null], waage = null;
+  var vorn = (s.lage === 'h' ? (s.mag === 'R' ? 1 : 0) : (s.mag === 'O' ? 0 : 1));
+  var soll = []; soll[vorn] = s.bew === 'hin' ? s.pol : anders(s.pol); soll[1 - vorn] = anders(soll[vorn]);
+  var waageSoll = s.bew === 'hin' ? 0 : 1, WOPT = ['mehr als vorher', 'weniger als vorher', 'gleich viel'];
+  function malen(i, p, zustand) {
+    var g = bild.querySelector('.slot[data-i="' + i + '"]'), c = g.querySelector('circle'), t = g.querySelector('text');
+    if (!p) { c.setAttribute('fill', '#fff'); c.setAttribute('stroke', '#9a9a9a'); c.setAttribute('stroke-dasharray', '4 3'); t.textContent = '?'; t.setAttribute('fill', '#777'); }
+    else { c.setAttribute('fill', FARBE[p]); c.setAttribute('stroke-dasharray', ''); t.textContent = p; t.setAttribute('fill', '#fff');
+      c.setAttribute('stroke', zustand === 'f' ? '#1A1A1A' : FARBE[p]); c.setAttribute('stroke-width', zustand ? '3.5' : '1.6'); }
+    if (zustand === 'f') { c.setAttribute('stroke', '#1A1A1A'); c.setAttribute('stroke-dasharray', '3 2'); }
+  }
+  function aufbauen() {
+    bild.innerHTML = poleBild(s); ist = [null, null]; waage = null; k.rk.className = 'rueck'; k.rk.innerHTML = ''; var aktiv = true;
+    bild.querySelectorAll('.slot').forEach(function (g) {
+      var i = +g.getAttribute('data-i');
+      function weiter() { if (k.pr.disabled) return; ist[i] = ist[i] === null ? 'N' : (ist[i] === 'N' ? 'S' : null); malen(i, ist[i]); }
+      g.addEventListener('click', weiter);
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); weiter(); } });
+    });
+    if (wz) { wz.innerHTML = '<span>Die Waage zeigt, während der Magnet bewegt wird,</span>'; var seg = el('div', 'seg');
+      WOPT.forEach(function (o, oi) { var b = btn('', o); b.onclick = function () { if (k.pr.disabled) return; seg.querySelectorAll('button').forEach(function (x) { x.classList.remove('an'); }); b.classList.add('an'); waage = oi; }; seg.appendChild(b); });
+      wz.appendChild(seg); }
+    k.pr.disabled = false; k.zeig.disabled = false; k.noch.hidden = true;
+  }
+  function erklaerung() {
+    var t = K_POL(s.obj, s.pol, s.bew, s.wer);
+    if (s.extra === 'waage') t += s.bew === 'hin' ? 'Die Spule wird nach unten weggedrückt → die Waage zeigt <b>mehr</b> an.' : 'Die Spule wird nach oben gezogen → die Waage zeigt <b>weniger</b> an.';
+    return t;
+  }
+  function zeigen(alleAuf) {
+    var alle = true;
+    [0, 1].forEach(function (i) { if (alleAuf) { malen(i, soll[i], 'r'); return; } var ok = ist[i] === soll[i]; if (!ok) alle = false; malen(i, ist[i], ok ? 'r' : 'f'); });
+    if (wz) { wz.querySelectorAll('.seg button').forEach(function (b, oi) { b.disabled = true; b.classList.remove('an');
+      if (alleAuf) { if (oi === waageSoll) b.classList.add('r'); return; }
+      if (oi === waage) b.classList.add(oi === waageSoll ? 'r' : 'f'); else if (oi === waageSoll) b.classList.add('fehlt'); });
+      if (waage !== waageSoll) alle = false; }
+    return alle;
+  }
+  k.pr.onclick = function () {
+    if (ist[0] === null || ist[1] === null || (wz && waage === null)) { rueck(k, 'fast', wz ? 'Trage beide Pole ein und entscheide, was die Waage anzeigt.' : 'Trage zuerst beide Pole ein.'); return; }
+    var ok = zeigen(false);
+    bewerten(k, ok, erklaerung(), ok ? null : '<b>Leider noch nicht richtig.</b> Gestrichelt schwarz umrandet: Dieser Pol stimmt nicht.');
+  };
+  k.loesung = function () { k.pr.disabled = true; zeigen(true); fertig(k); rueck(k, 'fast', '<b>So ist es richtig:</b>', erklaerung()); };
+  k.noch.onclick = aufbauen; aufbauen();
+}
+
+/* ---------- Start / Ende ---------- */
+function zaehle(liste) { var r = 0, n = 0; liste.forEach(function (i) { if (i in ERST) { n++; if (ERST[i]) r++; } }); return { r: r, n: n }; }
+function baueStart(box) {
+  var z = zaehle(FRAGEN), begonnen = z.n > 0;
+  box.className += ' gross';
+  box.innerHTML = '<h2>' + START.titel + '</h2><p>' + START.text + '</p>' +
+    '<div class="teilliste">' + START.teile.map(function (t) { return '<div><b>' + t[0] + '</b>' + t[1] + '</div>'; }).join('') + '</div>' +
+    '<p class="klein">Bei jeder Antwort bekommst du eine Erklärung als Kette – von der <b>Ursache</b> bis zur <b>Wirkung</b>. Dein Stand wird auf diesem Gerät gespeichert.</p>';
+  var kn = el('div', 'startknopf'), los = btn('haupt', begonnen ? 'Weitermachen ›' : 'Los geht’s ›');
+  los.onclick = function () { var offen = FRAGEN.filter(function (i) { return !(i in STAND); })[0]; geh(begonnen && offen ? offen : 1); };
+  kn.appendChild(los);
+  if (begonnen) { var neu = btn('', 'Von vorn beginnen'); neu.onclick = function () { if (neu.dataset.sicher) { STAND = {}; ERST = {}; I = 1; speichern(); if (window.NEU_MISCHEN) NEU_MISCHEN(); else geh(1); } else { neu.dataset.sicher = 1; neu.textContent = 'Wirklich alles löschen? Nochmal tippen'; } }; kn.appendChild(neu); }
+  box.appendChild(kn);
+}
+function baueEnde(box, bonus) {
+  var liste = bonus ? BONUS : FRAGEN, z = zaehle(liste), falsch = liste.filter(function (i) { return STAND[i] !== true; });
+  box.className += ' gross';
+  box.innerHTML = '<h2>' + (bonus ? 'Bonus geschafft!' : 'Geschafft!') + '</h2><div class="ergebnis">' + z.r + ' / ' + liste.length + '</div>' +
+    '<p class="klein">beim ersten Versuch richtig</p>';
+  if (falsch.length) {
+    box.appendChild(el('p', '', 'Diese Aufgaben sind noch nicht richtig gelöst – probier sie nochmal:'));
+    var l = el('div', 'liste'); falsch.forEach(function (i) { var b = btn('', (bonus ? 'Bonus ' : 'Frage ') + KARTEN[i].nr); b.onclick = function () { geh(i); }; l.appendChild(b); }); box.appendChild(l);
+  } else box.appendChild(el('p', '', 'Alle Aufgaben sind richtig gelöst. Stark!'));
+  var kn = el('div', 'startknopf');
+  if (!bonus && BONUS.length) { var bo = btn('haupt', '★ Bonus für Schnelle ›'); bo.onclick = function () { geh(I_ENDE + 1); }; kn.appendChild(bo); }
+  var zu = el('a', '', 'Zur Startseite'); zu.href = 'index.html'; kn.appendChild(zu);
+  box.appendChild(kn);
+}
+
+/* ---------- Ablauf ---------- */
+function kopf() {
+  var z = zaehle(FRAGEN), fertigN = FRAGEN.filter(function (i) { return STAND[i] === true; }).length;
+  document.getElementById('balken').style.width = Math.round(fertigN / FRAGEN.length * 100) + '%';
+  document.getElementById('fortText').textContent = '✓ ' + fertigN + ' / ' + FRAGEN.length;
+  var akt = KARTEN[I].teil || (I >= I_ENDE ? (I === I_ENDE ? 'C' : 'D') : 'A');
+  document.querySelectorAll('#teilnav button').forEach(function (b) { b.classList.toggle('an', b.dataset.teil === akt && I > 0); });
+}
+if (Object.keys(TEILE).length < 2) document.getElementById('teilnav').hidden = true;
+Object.keys(TEILE).forEach(function (t) {
+  var b = btn('', TEILE[t].replace('Teil ', '')); b.dataset.teil = t;
+  b.onclick = function () { for (var i = 0; i < KARTEN.length; i++) if (KARTEN[i].teil === t) { geh(i); return; } };
+  document.getElementById('teilnav').appendChild(b);
+});
+function geh(i) {
+  I = Math.max(0, Math.min(KARTEN.length - 1, i)); speichern();
+  var k = KARTEN[I]; $karte.innerHTML = ''; $vor.classList.remove('jetzt');
+  var box = el('div', 'karte'); $karte.appendChild(box);
+  if (k.teil) {
+    var meta = el('div', 'meta', '<span class="teil">' + TEILE[k.teil] + '</span>' + (k.tag ? '<span class="tag ' + TAGS[k.tag][0] + '">' + TAGS[k.tag][1] + '</span>' : '') +
+      (k.nr ? '<span class="nr">' + (k.bonus ? 'Bonus ' + k.nr + ' / ' + BONUS.length : 'Frage ' + k.nr + ' / ' + FRAGEN.length) + '</span>' : ''));
+    box.appendChild(meta);
+  }
+  if (k.typ === 'start') baueStart(box);
+  else if (k.typ === 'ende') baueEnde(box, false);
+  else if (k.typ === 'ende2') baueEnde(box, true);
+  else if (k.typ === 'merke') { box.appendChild(el('h2', '', k.titel)); box.appendChild(el('div', '', k.html)); $vor.classList.add('jetzt'); }
+  else if (k.typ === 'einzel' || k.typ === 'mehr') baueMC(box, k);
+  else if (k.typ === 'luecke') baueLuecke(box, k);
+  else if (k.typ === 'tabelle') baueTabelle(box, k);
+  else if (k.typ === 'ordnen') baueOrdnen(box, k);
+  else if (k.typ === 'fehler') baueFehler(box, k);
+  else if (k.typ === 'pole') baulePole(box, k);
+  $zur.disabled = I === 0; $vor.disabled = I === KARTEN.length - 1;
+  $vor.textContent = k.typ === 'ende' && BONUS.length ? 'Zum Bonus ›' : 'Weiter ›';
+  kopf(); window.scrollTo(0, 0);
+}
+$vor.onclick = function () { geh(I + 1); };
+$zur.onclick = function () { geh(I - 1); };
+geh(I);
+</script>
+</body>
+</html>
